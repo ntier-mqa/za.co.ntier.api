@@ -34,7 +34,7 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20261127L;
+	private static final long serialVersionUID = 20261208L;
 
     /** Standard Constructor */
     public X_ZZ_Program_Master_Data (Properties ctx, int ZZ_Program_Master_Data_ID, String trxName)
@@ -58,6 +58,10 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 // N
 			setZZ_IsLearnerRegistration (false);
 // N
+			setZZ_IsPaidOnCompletion (false);
+// N
+			setZZ_IsRequireAnnexure (true);
+// Y
 			setZZ_Is_Employer_Based (false);
 // N
 			setZZ_Program_Master_Data_ID (0);
@@ -86,6 +90,10 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 // N
 			setZZ_IsLearnerRegistration (false);
 // N
+			setZZ_IsPaidOnCompletion (false);
+// N
+			setZZ_IsRequireAnnexure (true);
+// Y
 			setZZ_Is_Employer_Based (false);
 // N
 			setZZ_Program_Master_Data_ID (0);
@@ -114,6 +122,10 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 // N
 			setZZ_IsLearnerRegistration (false);
 // N
+			setZZ_IsPaidOnCompletion (false);
+// N
+			setZZ_IsRequireAnnexure (true);
+// Y
 			setZZ_Is_Employer_Based (false);
 // N
 			setZZ_Program_Master_Data_ID (0);
@@ -142,6 +154,10 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 // N
 			setZZ_IsLearnerRegistration (false);
 // N
+			setZZ_IsPaidOnCompletion (false);
+// N
+			setZZ_IsRequireAnnexure (true);
+// Y
 			setZZ_Is_Employer_Based (false);
 // N
 			setZZ_Program_Master_Data_ID (0);
@@ -486,6 +502,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 	public static final String ZZ_DOCACTION_ReferBack = "RB";
 	/** Recommend = RE */
 	public static final String ZZ_DOCACTION_Recommend = "RE";
+	/** Register = RG */
+	public static final String ZZ_DOCACTION_Register = "RG";
 	/** Re-Submit = RS */
 	public static final String ZZ_DOCACTION_Re_Submit = "RS";
 	/** Submit = S1 */
@@ -532,8 +550,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 
 	/** Approved By Manager Finance Consumables = AC */
 	public static final String ZZ_DOCSTATUS_ApprovedByManagerFinanceConsumables = "AC";
-	/** Recommended &#8211; Mgr = AD */
-	public static final String ZZ_DOCSTATUS_RecommendedMgr = "AD";
+	/** Recommended &#8211; Admin = AD */
+	public static final String ZZ_DOCSTATUS_RecommendedAdmin = "AD";
 	/** Approved = AP */
 	public static final String ZZ_DOCSTATUS_Approved = "AP";
 	/** Prepared for CEO = CF */
@@ -614,8 +632,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 	public static final String ZZ_DOCSTATUS_RecommendedForEvaluation = "RE";
 	/** Registered = RG */
 	public static final String ZZ_DOCSTATUS_Registered = "RG";
-	/** Recommended for Registration - Mgr - LP Ops = RR */
-	public static final String ZZ_DOCSTATUS_RecommendedForRegistration_Mgr_LPOps = "RR";
+	/** Recommended - Mgr = RR */
+	public static final String ZZ_DOCSTATUS_Recommended_Mgr = "RR";
 	/** Recommended for Registration - Mgr - LP Strat = RS */
 	public static final String ZZ_DOCSTATUS_RecommendedForRegistration_Mgr_LPStrat = "RS";
 	/** Submitted to Snr Admin Finance = SA */
@@ -632,6 +650,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 	public static final String ZZ_DOCSTATUS_Submitted = "SU";
 	/** Transfer Out = TO */
 	public static final String ZZ_DOCSTATUS_TransferOut = "TO";
+	/** Terminated = TR */
+	public static final String ZZ_DOCSTATUS_Terminated = "TR";
 	/** Updated by SDR Admin = UA */
 	public static final String ZZ_DOCSTATUS_UpdatedBySDRAdmin = "UA";
 	/** Uploaded = UP */
@@ -824,6 +844,50 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 	public boolean isZZ_IsLearnerRegistration()
 	{
 		Object oo = get_Value(COLUMNNAME_ZZ_IsLearnerRegistration);
+		if (oo != null)
+		{
+			 if (oo instanceof Boolean)
+				 return ((Boolean)oo).booleanValue();
+			return "Y".equals(oo);
+		}
+		return false;
+	}
+
+	/** Set Paid on Completion.
+		@param ZZ_IsPaidOnCompletion Paid on Completion
+	*/
+	public void setZZ_IsPaidOnCompletion (boolean ZZ_IsPaidOnCompletion)
+	{
+		set_Value (COLUMNNAME_ZZ_IsPaidOnCompletion, Boolean.valueOf(ZZ_IsPaidOnCompletion));
+	}
+
+	/** Get Paid on Completion.
+		@return Paid on Completion	  */
+	public boolean isZZ_IsPaidOnCompletion()
+	{
+		Object oo = get_Value(COLUMNNAME_ZZ_IsPaidOnCompletion);
+		if (oo != null)
+		{
+			 if (oo instanceof Boolean)
+				 return ((Boolean)oo).booleanValue();
+			return "Y".equals(oo);
+		}
+		return false;
+	}
+
+	/** Set Require Annexure.
+		@param ZZ_IsRequireAnnexure Require Annexure
+	*/
+	public void setZZ_IsRequireAnnexure (boolean ZZ_IsRequireAnnexure)
+	{
+		set_Value (COLUMNNAME_ZZ_IsRequireAnnexure, Boolean.valueOf(ZZ_IsRequireAnnexure));
+	}
+
+	/** Get Require Annexure.
+		@return Require Annexure	  */
+	public boolean isZZ_IsRequireAnnexure()
+	{
+		Object oo = get_Value(COLUMNNAME_ZZ_IsRequireAnnexure);
 		if (oo != null)
 		{
 			 if (oo instanceof Boolean)

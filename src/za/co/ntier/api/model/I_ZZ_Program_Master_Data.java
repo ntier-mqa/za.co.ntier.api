@@ -383,6 +383,24 @@ s contract of employment specific to the period of the agreement?
 	/** Get Learner Registration	  */
 	public boolean isZZ_IsLearnerRegistration();
 
+    /** Column name ZZ_IsPaidOnCompletion */
+    public static final String COLUMNNAME_ZZ_IsPaidOnCompletion = "ZZ_IsPaidOnCompletion";
+
+	/** Set Paid on Completion	  */
+	public void setZZ_IsPaidOnCompletion (boolean ZZ_IsPaidOnCompletion);
+
+	/** Get Paid on Completion	  */
+	public boolean isZZ_IsPaidOnCompletion();
+
+    /** Column name ZZ_IsRequireAnnexure */
+    public static final String COLUMNNAME_ZZ_IsRequireAnnexure = "ZZ_IsRequireAnnexure";
+
+	/** Set Require Annexure	  */
+	public void setZZ_IsRequireAnnexure (boolean ZZ_IsRequireAnnexure);
+
+	/** Get Require Annexure	  */
+	public boolean isZZ_IsRequireAnnexure();
+
     /** Column name ZZ_Is_Employer_Based */
     public static final String COLUMNNAME_ZZ_Is_Employer_Based = "ZZ_Is_Employer_Based";
 
