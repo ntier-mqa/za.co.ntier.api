@@ -17,10 +17,12 @@
 /** Generated Model - DO NOT CHANGE */
 package za.co.ntier.api.model;
 
+import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.util.Properties;
 import org.compiere.model.*;
+import org.compiere.util.Env;
 
 /** Generated Model for ZZLearnerDGProgramme
  *  @author iDempiere (generated)
@@ -32,7 +34,7 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20261126L;
+	private static final long serialVersionUID = 20261210L;
 
     /** Standard Constructor */
     public X_ZZLearnerDGProgramme (Properties ctx, int ZZLearnerDGProgramme_ID, String trxName)
@@ -1568,6 +1570,21 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 		return ii.intValue();
 	}
 
+	/** Set Programme Description.
+		@param ZZ_ProgrammeDescription Programme Description
+	*/
+	public void setZZ_ProgrammeDescription (String ZZ_ProgrammeDescription)
+	{
+		set_Value (COLUMNNAME_ZZ_ProgrammeDescription, ZZ_ProgrammeDescription);
+	}
+
+	/** Get Programme Description.
+		@return Programme Description	  */
+	public String getZZ_ProgrammeDescription()
+	{
+		return (String)get_Value(COLUMNNAME_ZZ_ProgrammeDescription);
+	}
+
 	/** Set Reason.
 		@param ZZ_Reason Reason
 	*/
@@ -1636,6 +1653,84 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 		if (ii == null)
 			 return 0;
 		return ii.intValue();
+	}
+
+	/** Set Contact No..
+		@param ZZ_SP_ContactNo Contact No.
+	*/
+	public void setZZ_SP_ContactNo (BigDecimal ZZ_SP_ContactNo)
+	{
+		set_Value (COLUMNNAME_ZZ_SP_ContactNo, ZZ_SP_ContactNo);
+	}
+
+	/** Get Contact No..
+		@return Contact No.	  */
+	public BigDecimal getZZ_SP_ContactNo()
+	{
+		BigDecimal bd = (BigDecimal)get_Value(COLUMNNAME_ZZ_SP_ContactNo);
+		if (bd == null)
+			 return Env.ZERO;
+		return bd;
+	}
+
+	/** Set Contact Person.
+		@param ZZ_SP_ContactPerson Contact Person
+	*/
+	public void setZZ_SP_ContactPerson (String ZZ_SP_ContactPerson)
+	{
+		set_Value (COLUMNNAME_ZZ_SP_ContactPerson, ZZ_SP_ContactPerson);
+	}
+
+	/** Get Contact Person.
+		@return Contact Person	  */
+	public String getZZ_SP_ContactPerson()
+	{
+		return (String)get_Value(COLUMNNAME_ZZ_SP_ContactPerson);
+	}
+
+	/** Set Email.
+		@param ZZ_SP_Email Email
+	*/
+	public void setZZ_SP_Email (String ZZ_SP_Email)
+	{
+		set_Value (COLUMNNAME_ZZ_SP_Email, ZZ_SP_Email);
+	}
+
+	/** Get Email.
+		@return Email	  */
+	public String getZZ_SP_Email()
+	{
+		return (String)get_Value(COLUMNNAME_ZZ_SP_Email);
+	}
+
+	/** Set Company Registration No..
+		@param ZZ_SP_RegNo Company Registration No.
+	*/
+	public void setZZ_SP_RegNo (String ZZ_SP_RegNo)
+	{
+		set_Value (COLUMNNAME_ZZ_SP_RegNo, ZZ_SP_RegNo);
+	}
+
+	/** Get Company Registration No..
+		@return Company Registration No.	  */
+	public String getZZ_SP_RegNo()
+	{
+		return (String)get_Value(COLUMNNAME_ZZ_SP_RegNo);
+	}
+
+	/** Set Service Provider.
+		@param ZZ_ServiceProvider Service Provider
+	*/
+	public void setZZ_ServiceProvider (String ZZ_ServiceProvider)
+	{
+		set_Value (COLUMNNAME_ZZ_ServiceProvider, ZZ_ServiceProvider);
+	}
+
+	/** Get Service Provider.
+		@return Service Provider	  */
+	public String getZZ_ServiceProvider()
+	{
+		return (String)get_Value(COLUMNNAME_ZZ_ServiceProvider);
 	}
 
 	/** Set zzlearnerprogram_id.

@@ -734,6 +734,15 @@ s contract of employment specific to the period of the agreement?
 	/** Get Program Master Data	  */
 	public int getZZ_Program_Master_Data_ID();
 
+    /** Column name ZZ_ProgrammeDescription */
+    public static final String COLUMNNAME_ZZ_ProgrammeDescription = "ZZ_ProgrammeDescription";
+
+	/** Set Programme Description	  */
+	public void setZZ_ProgrammeDescription (String ZZ_ProgrammeDescription);
+
+	/** Get Programme Description	  */
+	public String getZZ_ProgrammeDescription();
+
     /** Column name ZZ_Reason */
     public static final String COLUMNNAME_ZZ_Reason = "ZZ_Reason";
 
@@ -768,6 +777,51 @@ s contract of employment specific to the period of the agreement?
 	public int getZZ_SETA_Master_ID();
 
 	public I_ZZ_SETA_Master getZZ_SETA_Master() throws RuntimeException;
+
+    /** Column name ZZ_SP_ContactNo */
+    public static final String COLUMNNAME_ZZ_SP_ContactNo = "ZZ_SP_ContactNo";
+
+	/** Set Contact No.	  */
+	public void setZZ_SP_ContactNo (BigDecimal ZZ_SP_ContactNo);
+
+	/** Get Contact No.	  */
+	public BigDecimal getZZ_SP_ContactNo();
+
+    /** Column name ZZ_SP_ContactPerson */
+    public static final String COLUMNNAME_ZZ_SP_ContactPerson = "ZZ_SP_ContactPerson";
+
+	/** Set Contact Person	  */
+	public void setZZ_SP_ContactPerson (String ZZ_SP_ContactPerson);
+
+	/** Get Contact Person	  */
+	public String getZZ_SP_ContactPerson();
+
+    /** Column name ZZ_SP_Email */
+    public static final String COLUMNNAME_ZZ_SP_Email = "ZZ_SP_Email";
+
+	/** Set Email	  */
+	public void setZZ_SP_Email (String ZZ_SP_Email);
+
+	/** Get Email	  */
+	public String getZZ_SP_Email();
+
+    /** Column name ZZ_SP_RegNo */
+    public static final String COLUMNNAME_ZZ_SP_RegNo = "ZZ_SP_RegNo";
+
+	/** Set Company Registration No.	  */
+	public void setZZ_SP_RegNo (String ZZ_SP_RegNo);
+
+	/** Get Company Registration No.	  */
+	public String getZZ_SP_RegNo();
+
+    /** Column name ZZ_ServiceProvider */
+    public static final String COLUMNNAME_ZZ_ServiceProvider = "ZZ_ServiceProvider";
+
+	/** Set Service Provider	  */
+	public void setZZ_ServiceProvider (String ZZ_ServiceProvider);
+
+	/** Get Service Provider	  */
+	public String getZZ_ServiceProvider();
 
     /** Column name zzlearnerprogram_id */
     public static final String COLUMNNAME_zzlearnerprogram_id = "zzlearnerprogram_id";
