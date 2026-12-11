@@ -581,4 +581,32 @@ public class MBPartner_New extends MBPartner implements I_C_BPartner {
 		}
 		return false;
 	}
+
+	@Override
+	public void setZZ_AccreditationNumber(String ZZ_AccreditationNumber)
+	{
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public String getZZ_AccreditationNumber()
+	{
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setZZ_Provider_Code(String ZZ_Provider_Code)
+	{
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public String getZZ_Provider_Code()
+	{
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

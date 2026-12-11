@@ -276,4 +276,46 @@ public class MUser_New extends MUser implements I_AD_User {
 	{
 		return (String)get_Value(COLUMNNAME_ZZLkpTitle);
 	}
+
+	@Override
+	public void setName_Surname(String Name_Surname)
+	{
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public String getName_Surname()
+	{
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setZZ_IsTrainingProvider(boolean ZZ_IsTrainingProvider)
+	{
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public boolean isZZ_IsTrainingProvider()
+	{
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public void setZZ_isSDP(boolean ZZ_isSDP)
+	{
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public boolean isZZ_isSDP()
+	{
+		// TODO Auto-generated method stub
+		return false;
+	}
 }
