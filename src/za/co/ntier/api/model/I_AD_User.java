@@ -679,6 +679,17 @@ public interface I_AD_User
 	  */
 	public String getName();
 
+    /** Column name Name_Surname */
+    public static final String COLUMNNAME_Name_Surname = "Name_Surname";
+
+	/** Set Name &amp;
+ Surname	  */
+	public void setName_Surname (String Name_Surname);
+
+	/** Get Name &amp;
+ Surname	  */
+	public String getName_Surname();
+
     /** Column name NotificationType */
     public static final String COLUMNNAME_NotificationType = "NotificationType";
 
@@ -935,4 +946,22 @@ public interface I_AD_User
 
 	/** Get ID No	  */
 	public String getZZ_ID_Passport_No();
+
+    /** Column name ZZ_IsTrainingProvider */
+    public static final String COLUMNNAME_ZZ_IsTrainingProvider = "ZZ_IsTrainingProvider";
+
+	/** Set Training Provider	  */
+	public void setZZ_IsTrainingProvider (boolean ZZ_IsTrainingProvider);
+
+	/** Get Training Provider	  */
+	public boolean isZZ_IsTrainingProvider();
+
+    /** Column name ZZ_isSDP */
+    public static final String COLUMNNAME_ZZ_isSDP = "ZZ_isSDP";
+
+	/** Set SDP	  */
+	public void setZZ_isSDP (boolean ZZ_isSDP);
+
+	/** Get SDP	  */
+	public boolean isZZ_isSDP();
 }

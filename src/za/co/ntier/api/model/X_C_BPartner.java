@@ -35,7 +35,7 @@ public class X_C_BPartner extends PO implements I_C_BPartner, I_Persistent
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20261124L;
+	private static final long serialVersionUID = 20261211L;
 
     /** Standard Constructor */
     public X_C_BPartner (Properties ctx, int C_BPartner_ID, String trxName)
@@ -2120,6 +2120,21 @@ public class X_C_BPartner extends PO implements I_C_BPartner, I_Persistent
 		return (String)get_Value(COLUMNNAME_ZZUnionised);
 	}
 
+	/** Set Accreditation Number.
+		@param ZZ_AccreditationNumber Accreditation Number
+	*/
+	public void setZZ_AccreditationNumber (String ZZ_AccreditationNumber)
+	{
+		set_Value (COLUMNNAME_ZZ_AccreditationNumber, ZZ_AccreditationNumber);
+	}
+
+	/** Get Accreditation Number.
+		@return Accreditation Number	  */
+	public String getZZ_AccreditationNumber()
+	{
+		return (String)get_Value(COLUMNNAME_ZZ_AccreditationNumber);
+	}
+
 	/** Set Agent.
 		@param ZZ_Agent Agent
 	*/
@@ -2320,6 +2335,21 @@ public class X_C_BPartner extends PO implements I_C_BPartner, I_Persistent
 		if (bd == null)
 			 return Env.ZERO;
 		return bd;
+	}
+
+	/** Set Provider Code.
+		@param ZZ_Provider_Code Provider Code
+	*/
+	public void setZZ_Provider_Code (String ZZ_Provider_Code)
+	{
+		set_Value (COLUMNNAME_ZZ_Provider_Code, ZZ_Provider_Code);
+	}
+
+	/** Get Provider Code.
+		@return Provider Code	  */
+	public String getZZ_Provider_Code()
+	{
+		return (String)get_Value(COLUMNNAME_ZZ_Provider_Code);
 	}
 
 	/** Set SDL Number.

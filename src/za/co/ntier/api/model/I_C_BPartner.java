@@ -1109,6 +1109,15 @@ s business as a percentage
 	/** Get Unionised	  */
 	public String getZZUnionised();
 
+    /** Column name ZZ_AccreditationNumber */
+    public static final String COLUMNNAME_ZZ_AccreditationNumber = "ZZ_AccreditationNumber";
+
+	/** Set Accreditation Number	  */
+	public void setZZ_AccreditationNumber (String ZZ_AccreditationNumber);
+
+	/** Get Accreditation Number	  */
+	public String getZZ_AccreditationNumber();
+
     /** Column name ZZ_Agent */
     public static final String COLUMNNAME_ZZ_Agent = "ZZ_Agent";
 
@@ -1198,6 +1207,15 @@ s business as a percentage
 
 	/** Get Number Of Employees	  */
 	public BigDecimal getZZ_Number_Of_Employees();
+
+    /** Column name ZZ_Provider_Code */
+    public static final String COLUMNNAME_ZZ_Provider_Code = "ZZ_Provider_Code";
+
+	/** Set Provider Code	  */
+	public void setZZ_Provider_Code (String ZZ_Provider_Code);
+
+	/** Get Provider Code	  */
+	public String getZZ_Provider_Code();
 
     /** Column name ZZ_SDL_No */
     public static final String COLUMNNAME_ZZ_SDL_No = "ZZ_SDL_No";
