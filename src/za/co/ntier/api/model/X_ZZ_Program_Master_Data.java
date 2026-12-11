@@ -34,7 +34,7 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20261208L;
+	private static final long serialVersionUID = 20261211L;
 
     /** Standard Constructor */
     public X_ZZ_Program_Master_Data (Properties ctx, int ZZ_Program_Master_Data_ID, String trxName)
@@ -65,6 +65,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 			setZZ_Is_Employer_Based (false);
 // N
 			setZZ_Program_Master_Data_ID (0);
+			setZZ_SA_ID_Only (false);
+// N
         } */
     }
 
@@ -97,6 +99,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 			setZZ_Is_Employer_Based (false);
 // N
 			setZZ_Program_Master_Data_ID (0);
+			setZZ_SA_ID_Only (false);
+// N
         } */
     }
 
@@ -129,6 +133,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 			setZZ_Is_Employer_Based (false);
 // N
 			setZZ_Program_Master_Data_ID (0);
+			setZZ_SA_ID_Only (false);
+// N
         } */
     }
 
@@ -161,6 +167,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 			setZZ_Is_Employer_Based (false);
 // N
 			setZZ_Program_Master_Data_ID (0);
+			setZZ_SA_ID_Only (false);
+// N
         } */
     }
 
@@ -953,6 +961,28 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 	public String getZZ_Program_Master_Data_UU()
 	{
 		return (String)get_Value(COLUMNNAME_ZZ_Program_Master_Data_UU);
+	}
+
+	/** Set SA ID Only.
+		@param ZZ_SA_ID_Only SA ID Only
+	*/
+	public void setZZ_SA_ID_Only (boolean ZZ_SA_ID_Only)
+	{
+		set_Value (COLUMNNAME_ZZ_SA_ID_Only, Boolean.valueOf(ZZ_SA_ID_Only));
+	}
+
+	/** Get SA ID Only.
+		@return SA ID Only	  */
+	public boolean isZZ_SA_ID_Only()
+	{
+		Object oo = get_Value(COLUMNNAME_ZZ_SA_ID_Only);
+		if (oo != null)
+		{
+			 if (oo instanceof Boolean)
+				 return ((Boolean)oo).booleanValue();
+			return "Y".equals(oo);
+		}
+		return false;
 	}
 
 	public org.compiere.model.I_AD_User getZZ_Snr_Mgr_LP() throws RuntimeException

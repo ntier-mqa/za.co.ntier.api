@@ -428,6 +428,15 @@ s contract of employment specific to the period of the agreement?
 	/** Get ZZ_Program_Master_Data_UU	  */
 	public String getZZ_Program_Master_Data_UU();
 
+    /** Column name ZZ_SA_ID_Only */
+    public static final String COLUMNNAME_ZZ_SA_ID_Only = "ZZ_SA_ID_Only";
+
+	/** Set SA ID Only	  */
+	public void setZZ_SA_ID_Only (boolean ZZ_SA_ID_Only);
+
+	/** Get SA ID Only	  */
+	public boolean isZZ_SA_ID_Only();
+
     /** Column name ZZ_Snr_Mgr_LP_ID */
     public static final String COLUMNNAME_ZZ_Snr_Mgr_LP_ID = "ZZ_Snr_Mgr_LP_ID";
 
