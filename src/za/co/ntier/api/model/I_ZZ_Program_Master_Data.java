@@ -356,6 +356,19 @@ s contract of employment specific to the period of the agreement?
 	/** Get Include Funding Year	  */
 	public boolean isZZ_IsIncludeFundYear();
 
+    /** Column name ZZ_IsIncludeIntakePlan */
+    public static final String COLUMNNAME_ZZ_IsIncludeIntakePlan = "ZZ_IsIncludeIntakePlan";
+
+	/** Set Include Intake Plan.
+	  * Include the Intake Plan section on the Accept Allocation Offer form
+	  */
+	public void setZZ_IsIncludeIntakePlan (boolean ZZ_IsIncludeIntakePlan);
+
+	/** Get Include Intake Plan.
+	  * Include the Intake Plan section on the Accept Allocation Offer form
+	  */
+	public boolean isZZ_IsIncludeIntakePlan();
+
     /** Column name ZZ_IsIncludeQual */
     public static final String COLUMNNAME_ZZ_IsIncludeQual = "ZZ_IsIncludeQual";
 

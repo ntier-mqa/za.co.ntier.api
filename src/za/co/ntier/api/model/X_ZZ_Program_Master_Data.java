@@ -795,6 +795,29 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 		return false;
 	}
 
+	/** Set Include Intake Plan.
+		@param ZZ_IsIncludeIntakePlan Include the Intake Plan section on the Accept Allocation Offer form
+	*/
+	public void setZZ_IsIncludeIntakePlan (boolean ZZ_IsIncludeIntakePlan)
+	{
+		set_Value (COLUMNNAME_ZZ_IsIncludeIntakePlan, Boolean.valueOf(ZZ_IsIncludeIntakePlan));
+	}
+
+	/** Get Include Intake Plan.
+		@return Include the Intake Plan section on the Accept Allocation Offer form
+	  */
+	public boolean isZZ_IsIncludeIntakePlan()
+	{
+		Object oo = get_Value(COLUMNNAME_ZZ_IsIncludeIntakePlan);
+		if (oo != null)
+		{
+			 if (oo instanceof Boolean)
+				 return ((Boolean)oo).booleanValue();
+			return "Y".equals(oo);
+		}
+		return false;
+	}
+
 	/** Set Include Qualification.
 		@param ZZ_IsIncludeQual Include Qualification
 	*/
