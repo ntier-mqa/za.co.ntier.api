@@ -32,7 +32,7 @@ public class X_ZZLearnerSkillsProgrammeAssessments extends PO implements I_ZZLea
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20260918L;
+	private static final long serialVersionUID = 20261215L;
 
     /** Standard Constructor */
     public X_ZZLearnerSkillsProgrammeAssessments (Properties ctx, int ZZLearnerSkillsProgrammeAssessments_ID, String trxName)
@@ -281,6 +281,33 @@ public class X_ZZLearnerSkillsProgrammeAssessments extends PO implements I_ZZLea
 			return "Y".equals(oo);
 		}
 		return false;
+	}
+
+	public I_ZZLearnerDGProgramme getZZLearnerDGProgramme() throws RuntimeException
+	{
+		return (I_ZZLearnerDGProgramme)MTable.get(getCtx(), I_ZZLearnerDGProgramme.Table_ID)
+			.getPO(getZZLearnerDGProgramme_ID(), get_TrxName());
+	}
+
+	/** Set DG Programme.
+		@param ZZLearnerDGProgramme_ID DG Programme
+	*/
+	public void setZZLearnerDGProgramme_ID (int ZZLearnerDGProgramme_ID)
+	{
+		if (ZZLearnerDGProgramme_ID < 1)
+			set_ValueNoCheck (COLUMNNAME_ZZLearnerDGProgramme_ID, null);
+		else
+			set_ValueNoCheck (COLUMNNAME_ZZLearnerDGProgramme_ID, Integer.valueOf(ZZLearnerDGProgramme_ID));
+	}
+
+	/** Get DG Programme.
+		@return DG Programme	  */
+	public int getZZLearnerDGProgramme_ID()
+	{
+		Integer ii = (Integer)get_Value(COLUMNNAME_ZZLearnerDGProgramme_ID);
+		if (ii == null)
+			 return 0;
+		return ii.intValue();
 	}
 
 	/** Set Skills Programme Assessments.

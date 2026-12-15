@@ -127,6 +127,17 @@ public interface I_ZZ_CertificateReprints
 	  */
 	public int getUpdatedBy();
 
+    /** Column name ZZLearnerDGProgramme_ID */
+    public static final String COLUMNNAME_ZZLearnerDGProgramme_ID = "ZZLearnerDGProgramme_ID";
+
+	/** Set DG Programme	  */
+	public void setZZLearnerDGProgramme_ID (int ZZLearnerDGProgramme_ID);
+
+	/** Get DG Programme	  */
+	public int getZZLearnerDGProgramme_ID();
+
+	public I_ZZLearnerDGProgramme getZZLearnerDGProgramme() throws RuntimeException;
+
     /** Column name ZZLearnerLearnership_ID */
     public static final String COLUMNNAME_ZZLearnerLearnership_ID = "ZZLearnerLearnership_ID";
 

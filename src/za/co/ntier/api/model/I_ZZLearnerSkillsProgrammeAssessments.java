@@ -209,6 +209,17 @@ public interface I_ZZLearnerSkillsProgrammeAssessments
 	  */
 	public boolean isZZIsPreviouslyAchieved();
 
+    /** Column name ZZLearnerDGProgramme_ID */
+    public static final String COLUMNNAME_ZZLearnerDGProgramme_ID = "ZZLearnerDGProgramme_ID";
+
+	/** Set DG Programme	  */
+	public void setZZLearnerDGProgramme_ID (int ZZLearnerDGProgramme_ID);
+
+	/** Get DG Programme	  */
+	public int getZZLearnerDGProgramme_ID();
+
+	public I_ZZLearnerDGProgramme getZZLearnerDGProgramme() throws RuntimeException;
+
     /** Column name ZZLearnerSkillsProgrammeAssessments_ID */
     public static final String COLUMNNAME_ZZLearnerSkillsProgrammeAssessments_ID = "ZZLearnerSkillsProgrammeAssessments_ID";
 

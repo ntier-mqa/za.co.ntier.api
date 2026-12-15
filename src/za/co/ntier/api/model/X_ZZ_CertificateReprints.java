@@ -33,7 +33,7 @@ public class X_ZZ_CertificateReprints extends PO implements I_ZZ_CertificateRepr
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20261001L;
+	private static final long serialVersionUID = 20261215L;
 
     /** Standard Constructor */
     public X_ZZ_CertificateReprints (Properties ctx, int ZZ_CertificateReprints_ID, String trxName)
@@ -161,6 +161,33 @@ public class X_ZZ_CertificateReprints extends PO implements I_ZZ_CertificateRepr
 			return "Y".equals(oo);
 		}
 		return false;
+	}
+
+	public I_ZZLearnerDGProgramme getZZLearnerDGProgramme() throws RuntimeException
+	{
+		return (I_ZZLearnerDGProgramme)MTable.get(getCtx(), I_ZZLearnerDGProgramme.Table_ID)
+			.getPO(getZZLearnerDGProgramme_ID(), get_TrxName());
+	}
+
+	/** Set DG Programme.
+		@param ZZLearnerDGProgramme_ID DG Programme
+	*/
+	public void setZZLearnerDGProgramme_ID (int ZZLearnerDGProgramme_ID)
+	{
+		if (ZZLearnerDGProgramme_ID < 1)
+			set_Value (COLUMNNAME_ZZLearnerDGProgramme_ID, null);
+		else
+			set_Value (COLUMNNAME_ZZLearnerDGProgramme_ID, Integer.valueOf(ZZLearnerDGProgramme_ID));
+	}
+
+	/** Get DG Programme.
+		@return DG Programme	  */
+	public int getZZLearnerDGProgramme_ID()
+	{
+		Integer ii = (Integer)get_Value(COLUMNNAME_ZZLearnerDGProgramme_ID);
+		if (ii == null)
+			 return 0;
+		return ii.intValue();
 	}
 
 	public I_ZZLearnerLearnership getZZLearnerLearnership() throws RuntimeException

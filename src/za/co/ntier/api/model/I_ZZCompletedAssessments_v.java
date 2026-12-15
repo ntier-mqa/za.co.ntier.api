@@ -139,6 +139,19 @@ public interface I_ZZCompletedAssessments_v
 	  */
 	public boolean isActive();
 
+    /** Column name IsPrinted */
+    public static final String COLUMNNAME_IsPrinted = "IsPrinted";
+
+	/** Set Printed.
+	  * Indicates if this document / line is printed
+	  */
+	public void setIsPrinted (boolean IsPrinted);
+
+	/** Get Printed.
+	  * Indicates if this document / line is printed
+	  */
+	public boolean isPrinted();
+
     /** Column name Record_ID */
     public static final String COLUMNNAME_Record_ID = "Record_ID";
 
@@ -226,6 +239,15 @@ public interface I_ZZCompletedAssessments_v
 	/** Get Estimate Completion Date	  */
 	public Timestamp getZZCompletionDate();
 
+    /** Column name ZZDateOfIssue */
+    public static final String COLUMNNAME_ZZDateOfIssue = "ZZDateOfIssue";
+
+	/** Set Date Of Issue	  */
+	public void setZZDateOfIssue (Timestamp ZZDateOfIssue);
+
+	/** Get Date Of Issue	  */
+	public Timestamp getZZDateOfIssue();
+
     /** Column name ZZFirstName */
     public static final String COLUMNNAME_ZZFirstName = "ZZFirstName";
 
@@ -234,6 +256,30 @@ public interface I_ZZCompletedAssessments_v
 
 	/** Get First Name	  */
 	public String getZZFirstName();
+
+    /** Column name ZZIssueUser_ID */
+    public static final String COLUMNNAME_ZZIssueUser_ID = "ZZIssueUser_ID";
+
+	/** Set Issue User.
+	  * User who issued the document
+	  */
+	public void setZZIssueUser_ID (int ZZIssueUser_ID);
+
+	/** Get Issue User.
+	  * User who issued the document
+	  */
+	public int getZZIssueUser_ID();
+
+	public org.compiere.model.I_AD_User getZZIssueUser() throws RuntimeException;
+
+    /** Column name ZZLearnerDGProgramme_ID */
+    public static final String COLUMNNAME_ZZLearnerDGProgramme_ID = "ZZLearnerDGProgramme_ID";
+
+	/** Set DG Programme	  */
+	public void setZZLearnerDGProgramme_ID (int ZZLearnerDGProgramme_ID);
+
+	/** Get DG Programme	  */
+	public int getZZLearnerDGProgramme_ID();
 
     /** Column name ZZLearnerLearnershipAssessments_ID */
     public static final String COLUMNNAME_ZZLearnerLearnershipAssessments_ID = "ZZLearnerLearnershipAssessments_ID";
@@ -355,6 +401,24 @@ public interface I_ZZCompletedAssessments_v
 	  */
 	public String getZZOtherIDNo();
 
+    /** Column name ZZProgramCode */
+    public static final String COLUMNNAME_ZZProgramCode = "ZZProgramCode";
+
+	/** Set Program Code	  */
+	public void setZZProgramCode (String ZZProgramCode);
+
+	/** Get Program Code	  */
+	public String getZZProgramCode();
+
+    /** Column name ZZProgramTitle */
+    public static final String COLUMNNAME_ZZProgramTitle = "ZZProgramTitle";
+
+	/** Set Program Title	  */
+	public void setZZProgramTitle (String ZZProgramTitle);
+
+	/** Get Program Title	  */
+	public String getZZProgramTitle();
+
     /** Column name ZZProgramType */
     public static final String COLUMNNAME_ZZProgramType = "ZZProgramType";
 
@@ -376,6 +440,15 @@ public interface I_ZZCompletedAssessments_v
 	  * ms_learnerlearnership.qcto (source data is messy free text - no crosswalk attempted)
 	  */
 	public boolean isZZQCTO();
+
+    /** Column name ZZStatusEffectiveDate */
+    public static final String COLUMNNAME_ZZStatusEffectiveDate = "ZZStatusEffectiveDate";
+
+	/** Set Status Effective Date	  */
+	public void setZZStatusEffectiveDate (Timestamp ZZStatusEffectiveDate);
+
+	/** Get Status Effective Date	  */
+	public Timestamp getZZStatusEffectiveDate();
 
     /** Column name ZZ_DocStatus */
     public static final String COLUMNNAME_ZZ_DocStatus = "ZZ_DocStatus";

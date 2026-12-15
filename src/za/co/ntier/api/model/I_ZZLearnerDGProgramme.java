@@ -32,7 +32,7 @@ public interface I_ZZLearnerDGProgramme
     /** TableName=ZZLearnerDGProgramme */
     public static final String Table_Name = "ZZLearnerDGProgramme";
 
-    /** AD_Table_ID=1000655 */
+    /** AD_Table_ID=1000394 */
     public static final int Table_ID = MTable.getTable_ID(Table_Name);
 
     KeyNamePair Model = new KeyNamePair(Table_ID, Table_Name);
@@ -93,6 +93,19 @@ public interface I_ZZLearnerDGProgramme
 	  */
 	public boolean isActive();
 
+    /** Column name IsPrinted */
+    public static final String COLUMNNAME_IsPrinted = "IsPrinted";
+
+	/** Set Printed.
+	  * Indicates if this document / line is printed
+	  */
+	public void setIsPrinted (boolean IsPrinted);
+
+	/** Get Printed.
+	  * Indicates if this document / line is printed
+	  */
+	public boolean isPrinted();
+
     /** Column name ReferenceNo */
     public static final String COLUMNNAME_ReferenceNo = "ReferenceNo";
 
@@ -133,6 +146,28 @@ s site
 	/** Get Agreement Reference Number	  */
 	public String getZZAgreementReferenceNumber();
 
+    /** Column name ZZApprovalDate */
+    public static final String COLUMNNAME_ZZApprovalDate = "ZZApprovalDate";
+
+	/** Set ZZApprovalDate.
+	  * ms_learnerlearnership.approvaldate (separate from dateapproved - source has two distinct approval-tracking column pairs, both kept rather than guessing which is authoritative)
+	  */
+	public void setZZApprovalDate (Timestamp ZZApprovalDate);
+
+	/** Get ZZApprovalDate.
+	  * ms_learnerlearnership.approvaldate (separate from dateapproved - source has two distinct approval-tracking column pairs, both kept rather than guessing which is authoritative)
+	  */
+	public Timestamp getZZApprovalDate();
+
+    /** Column name ZZCertificateNumber */
+    public static final String COLUMNNAME_ZZCertificateNumber = "ZZCertificateNumber";
+
+	/** Set Certificate Number	  */
+	public void setZZCertificateNumber (String ZZCertificateNumber);
+
+	/** Get Certificate Number	  */
+	public String getZZCertificateNumber();
+
     /** Column name ZZCommencementDate */
     public static final String COLUMNNAME_ZZCommencementDate = "ZZCommencementDate";
 
@@ -159,6 +194,15 @@ s site
 
 	/** Get Contract Number	  */
 	public String getZZContractNumber();
+
+    /** Column name ZZDateOfIssue */
+    public static final String COLUMNNAME_ZZDateOfIssue = "ZZDateOfIssue";
+
+	/** Set Date Of Issue	  */
+	public void setZZDateOfIssue (Timestamp ZZDateOfIssue);
+
+	/** Get Date Of Issue	  */
+	public Timestamp getZZDateOfIssue();
 
     /** Column name ZZEmployedBeforeAgreement */
     public static final String COLUMNNAME_ZZEmployedBeforeAgreement = "ZZEmployedBeforeAgreement";
@@ -361,6 +405,8 @@ s site
 	/** Get Secondary SDP Contact	  */
 	public int getZZSecondarySDProviderContact_ID();
 
+	public org.compiere.model.I_AD_User getZZSecondarySDProviderContact() throws RuntimeException;
+
     /** Column name ZZSecondarySDProviderLevy */
     public static final String COLUMNNAME_ZZSecondarySDProviderLevy = "ZZSecondarySDProviderLevy";
 
@@ -534,6 +580,26 @@ s site
 
 	/** Get Alternate Contact Person	  */
 	public String getZZ_AltContactPerson();
+
+    /** Column name ZZ_ApprovedBy_ID */
+    public static final String COLUMNNAME_ZZ_ApprovedBy_ID = "ZZ_ApprovedBy_ID";
+
+	/** Set Approved By	  */
+	public void setZZ_ApprovedBy_ID (int ZZ_ApprovedBy_ID);
+
+	/** Get Approved By	  */
+	public int getZZ_ApprovedBy_ID();
+
+	public org.compiere.model.I_AD_User getZZ_ApprovedBy() throws RuntimeException;
+
+    /** Column name ZZ_CertificateStatus */
+    public static final String COLUMNNAME_ZZ_CertificateStatus = "ZZ_CertificateStatus";
+
+	/** Set Certificate Status	  */
+	public void setZZ_CertificateStatus (String ZZ_CertificateStatus);
+
+	/** Get Certificate Status	  */
+	public String getZZ_CertificateStatus();
 
     /** Column name ZZ_DGProgram_ID */
     public static final String COLUMNNAME_ZZ_DGProgram_ID = "ZZ_DGProgram_ID";

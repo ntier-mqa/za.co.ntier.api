@@ -234,6 +234,17 @@ public interface I_ZZLearnerQctoLearnershipAssessments
 	/** Get Date Partial Approved	  */
 	public Timestamp getZZDatePartialApproved();
 
+    /** Column name ZZLearnerDGProgramme_ID */
+    public static final String COLUMNNAME_ZZLearnerDGProgramme_ID = "ZZLearnerDGProgramme_ID";
+
+	/** Set DG Programme	  */
+	public void setZZLearnerDGProgramme_ID (int ZZLearnerDGProgramme_ID);
+
+	/** Get DG Programme	  */
+	public int getZZLearnerDGProgramme_ID();
+
+	public I_ZZLearnerDGProgramme getZZLearnerDGProgramme() throws RuntimeException;
+
     /** Column name ZZLearnerQCTOLearnership_ID */
     public static final String COLUMNNAME_ZZLearnerQCTOLearnership_ID = "ZZLearnerQCTOLearnership_ID";
 

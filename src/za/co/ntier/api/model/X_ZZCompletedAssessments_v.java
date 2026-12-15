@@ -34,7 +34,7 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20260924L;
+	private static final long serialVersionUID = 20261215L;
 
     /** Standard Constructor */
     public X_ZZCompletedAssessments_v (Properties ctx, int ZZCompletedAssessments_v_ID, String trxName)
@@ -42,6 +42,8 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
       super (ctx, ZZCompletedAssessments_v_ID, trxName);
       /** if (ZZCompletedAssessments_v_ID == 0)
         {
+			setIsPrinted (false);
+// N
 			setZZQCTO (false);
 // N
 			setmet_requirements (false);
@@ -55,6 +57,8 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
       super (ctx, ZZCompletedAssessments_v_ID, trxName, virtualColumns);
       /** if (ZZCompletedAssessments_v_ID == 0)
         {
+			setIsPrinted (false);
+// N
 			setZZQCTO (false);
 // N
 			setmet_requirements (false);
@@ -68,6 +72,8 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
       super (ctx, ZZCompletedAssessments_v_UU, trxName);
       /** if (ZZCompletedAssessments_v_UU == null)
         {
+			setIsPrinted (false);
+// N
 			setZZQCTO (false);
 // N
 			setmet_requirements (false);
@@ -81,6 +87,8 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
       super (ctx, ZZCompletedAssessments_v_UU, trxName, virtualColumns);
       /** if (ZZCompletedAssessments_v_UU == null)
         {
+			setIsPrinted (false);
+// N
 			setZZQCTO (false);
 // N
 			setmet_requirements (false);
@@ -188,6 +196,29 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
 	public String getIdno()
 	{
 		return (String)get_Value(COLUMNNAME_Idno);
+	}
+
+	/** Set Printed.
+		@param IsPrinted Indicates if this document / line is printed
+	*/
+	public void setIsPrinted (boolean IsPrinted)
+	{
+		set_ValueNoCheck (COLUMNNAME_IsPrinted, Boolean.valueOf(IsPrinted));
+	}
+
+	/** Get Printed.
+		@return Indicates if this document / line is printed
+	  */
+	public boolean isPrinted()
+	{
+		Object oo = get_Value(COLUMNNAME_IsPrinted);
+		if (oo != null)
+		{
+			 if (oo instanceof Boolean)
+				 return ((Boolean)oo).booleanValue();
+			return "Y".equals(oo);
+		}
+		return false;
 	}
 
 	/** Set Record ID.
@@ -309,6 +340,21 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
 		return (Timestamp)get_Value(COLUMNNAME_ZZCompletionDate);
 	}
 
+	/** Set Date Of Issue.
+		@param ZZDateOfIssue Date Of Issue
+	*/
+	public void setZZDateOfIssue (Timestamp ZZDateOfIssue)
+	{
+		set_ValueNoCheck (COLUMNNAME_ZZDateOfIssue, ZZDateOfIssue);
+	}
+
+	/** Get Date Of Issue.
+		@return Date Of Issue	  */
+	public Timestamp getZZDateOfIssue()
+	{
+		return (Timestamp)get_Value(COLUMNNAME_ZZDateOfIssue);
+	}
+
 	/** Set First Name.
 		@param ZZFirstName First Name
 	*/
@@ -322,6 +368,55 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
 	public String getZZFirstName()
 	{
 		return (String)get_Value(COLUMNNAME_ZZFirstName);
+	}
+
+	public org.compiere.model.I_AD_User getZZIssueUser() throws RuntimeException
+	{
+		return (org.compiere.model.I_AD_User)MTable.get(getCtx(), org.compiere.model.I_AD_User.Table_ID)
+			.getPO(getZZIssueUser_ID(), get_TrxName());
+	}
+
+	/** Set Issue User.
+		@param ZZIssueUser_ID User who issued the document
+	*/
+	public void setZZIssueUser_ID (int ZZIssueUser_ID)
+	{
+		if (ZZIssueUser_ID < 1)
+			set_ValueNoCheck (COLUMNNAME_ZZIssueUser_ID, null);
+		else
+			set_ValueNoCheck (COLUMNNAME_ZZIssueUser_ID, Integer.valueOf(ZZIssueUser_ID));
+	}
+
+	/** Get Issue User.
+		@return User who issued the document
+	  */
+	public int getZZIssueUser_ID()
+	{
+		Integer ii = (Integer)get_Value(COLUMNNAME_ZZIssueUser_ID);
+		if (ii == null)
+			 return 0;
+		return ii.intValue();
+	}
+
+	/** Set DG Programme.
+		@param ZZLearnerDGProgramme_ID DG Programme
+	*/
+	public void setZZLearnerDGProgramme_ID (int ZZLearnerDGProgramme_ID)
+	{
+		if (ZZLearnerDGProgramme_ID < 1)
+			set_ValueNoCheck (COLUMNNAME_ZZLearnerDGProgramme_ID, null);
+		else
+			set_ValueNoCheck (COLUMNNAME_ZZLearnerDGProgramme_ID, Integer.valueOf(ZZLearnerDGProgramme_ID));
+	}
+
+	/** Get DG Programme.
+		@return DG Programme	  */
+	public int getZZLearnerDGProgramme_ID()
+	{
+		Integer ii = (Integer)get_Value(COLUMNNAME_ZZLearnerDGProgramme_ID);
+		if (ii == null)
+			 return 0;
+		return ii.intValue();
 	}
 
 	/** Set ZZLearnerLearnershipAssessments.
@@ -573,8 +668,44 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
 		return (String)get_Value(COLUMNNAME_ZZOtherIDNo);
 	}
 
+	/** Set Program Code.
+		@param ZZProgramCode Program Code
+	*/
+	public void setZZProgramCode (String ZZProgramCode)
+	{
+		set_ValueNoCheck (COLUMNNAME_ZZProgramCode, ZZProgramCode);
+	}
+
+	/** Get Program Code.
+		@return Program Code	  */
+	public String getZZProgramCode()
+	{
+		return (String)get_Value(COLUMNNAME_ZZProgramCode);
+	}
+
+	/** Set Program Title.
+		@param ZZProgramTitle Program Title
+	*/
+	public void setZZProgramTitle (String ZZProgramTitle)
+	{
+		set_ValueNoCheck (COLUMNNAME_ZZProgramTitle, ZZProgramTitle);
+	}
+
+	/** Get Program Title.
+		@return Program Title	  */
+	public String getZZProgramTitle()
+	{
+		return (String)get_Value(COLUMNNAME_ZZProgramTitle);
+	}
+
 	/** Learnership = Learnership */
 	public static final String ZZPROGRAMTYPE_Learnership = "Learnership";
+	/** QCTO Artisans = QCTO Artisans */
+	public static final String ZZPROGRAMTYPE_QCTOArtisans = "QCTO Artisans";
+	/** QCTO Learnership = QCTO Learnership */
+	public static final String ZZPROGRAMTYPE_QCTOLearnership = "QCTO Learnership";
+	/** QCTO Skills Programme = QCTO Skills Programme */
+	public static final String ZZPROGRAMTYPE_QCTOSkillsProgramme = "QCTO Skills Programme";
 	/** Skills Programme = Skills Programme */
 	public static final String ZZPROGRAMTYPE_SkillsProgramme = "Skills Programme";
 	/** Set Program Type.
@@ -616,14 +747,35 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
 		return false;
 	}
 
+	/** Set Status Effective Date.
+		@param ZZStatusEffectiveDate Status Effective Date
+	*/
+	public void setZZStatusEffectiveDate (Timestamp ZZStatusEffectiveDate)
+	{
+		set_ValueNoCheck (COLUMNNAME_ZZStatusEffectiveDate, ZZStatusEffectiveDate);
+	}
+
+	/** Get Status Effective Date.
+		@return Status Effective Date	  */
+	public Timestamp getZZStatusEffectiveDate()
+	{
+		return (Timestamp)get_Value(COLUMNNAME_ZZStatusEffectiveDate);
+	}
+
 	/** Approved By Manager Finance Consumables = AC */
 	public static final String ZZ_DOCSTATUS_ApprovedByManagerFinanceConsumables = "AC";
+	/** Recommended &#8211; Admin = AD */
+	public static final String ZZ_DOCSTATUS_RecommendedAdmin = "AD";
 	/** Approved = AP */
 	public static final String ZZ_DOCSTATUS_Approved = "AP";
+	/** Annexure Sent = AS */
+	public static final String ZZ_DOCSTATUS_AnnexureSent = "AS";
 	/** Prepared for CEO = CF */
 	public static final String ZZ_DOCSTATUS_PreparedForCEO = "CF";
 	/** Completed = CO */
 	public static final String ZZ_DOCSTATUS_Completed = "CO";
+	/** Created = CR */
+	public static final String ZZ_DOCSTATUS_Created = "CR";
 	/** Draft = DR */
 	public static final String ZZ_DOCSTATUS_Draft = "DR";
 	/** Error Importing = EE */
@@ -694,6 +846,12 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
 	public static final String ZZ_DOCSTATUS_RecommendedBySeniorMgrSDR = "RD";
 	/** Recommended for Evaluation = RE */
 	public static final String ZZ_DOCSTATUS_RecommendedForEvaluation = "RE";
+	/** Registered = RG */
+	public static final String ZZ_DOCSTATUS_Registered = "RG";
+	/** Recommended - Mgr = RR */
+	public static final String ZZ_DOCSTATUS_Recommended_Mgr = "RR";
+	/** Recommended for Registration - Mgr - LP Strat = RS */
+	public static final String ZZ_DOCSTATUS_RecommendedForRegistration_Mgr_LPStrat = "RS";
 	/** Submitted to Manager Finance Consumables = SC */
 	public static final String ZZ_DOCSTATUS_SubmittedToManagerFinanceConsumables = "SC";
 	/** Submitted To SDL Finance Mgr = SD */
@@ -706,6 +864,8 @@ public class X_ZZCompletedAssessments_v extends PO implements I_ZZCompletedAsses
 	public static final String ZZ_DOCSTATUS_Submitted = "SU";
 	/** Transfer Out = TO */
 	public static final String ZZ_DOCSTATUS_TransferOut = "TO";
+	/** Terminated = TR */
+	public static final String ZZ_DOCSTATUS_Terminated = "TR";
 	/** Updated by SDR Admin = UA */
 	public static final String ZZ_DOCSTATUS_UpdatedBySDRAdmin = "UA";
 	/** Uploaded = UP */

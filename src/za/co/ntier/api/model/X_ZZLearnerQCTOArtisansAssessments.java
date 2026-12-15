@@ -32,7 +32,7 @@ public class X_ZZLearnerQCTOArtisansAssessments extends PO implements I_ZZLearne
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20260925L;
+	private static final long serialVersionUID = 20261215L;
 
     /** Standard Constructor */
     public X_ZZLearnerQCTOArtisansAssessments (Properties ctx, int ZZLearnerQCTOArtisansAssessments_ID, String trxName)
@@ -222,6 +222,33 @@ public class X_ZZLearnerQCTOArtisansAssessments extends PO implements I_ZZLearne
 	public Timestamp getZZDateAssessmentCaptured()
 	{
 		return (Timestamp)get_Value(COLUMNNAME_ZZDateAssessmentCaptured);
+	}
+
+	public I_ZZLearnerDGProgramme getZZLearnerDGProgramme() throws RuntimeException
+	{
+		return (I_ZZLearnerDGProgramme)MTable.get(getCtx(), I_ZZLearnerDGProgramme.Table_ID)
+			.getPO(getZZLearnerDGProgramme_ID(), get_TrxName());
+	}
+
+	/** Set DG Programme.
+		@param ZZLearnerDGProgramme_ID DG Programme
+	*/
+	public void setZZLearnerDGProgramme_ID (int ZZLearnerDGProgramme_ID)
+	{
+		if (ZZLearnerDGProgramme_ID < 1)
+			set_Value (COLUMNNAME_ZZLearnerDGProgramme_ID, null);
+		else
+			set_Value (COLUMNNAME_ZZLearnerDGProgramme_ID, Integer.valueOf(ZZLearnerDGProgramme_ID));
+	}
+
+	/** Get DG Programme.
+		@return DG Programme	  */
+	public int getZZLearnerDGProgramme_ID()
+	{
+		Integer ii = (Integer)get_Value(COLUMNNAME_ZZLearnerDGProgramme_ID);
+		if (ii == null)
+			 return 0;
+		return ii.intValue();
 	}
 
 	/** Set ZZLearnerQCTOArtisansAssessments.

@@ -34,7 +34,7 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20261210L;
+	private static final long serialVersionUID = 20261215L;
 
     /** Standard Constructor */
     public X_ZZLearnerDGProgramme (Properties ctx, int ZZLearnerDGProgramme_ID, String trxName)
@@ -42,9 +42,10 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
       super (ctx, ZZLearnerDGProgramme_ID, trxName);
       /** if (ZZLearnerDGProgramme_ID == 0)
         {
+			setIsPrinted (false);
+// N
 			setZZEmployedBeforeAgreement (false);
 // N
-			setZZFundingType (null);
 			setZZLearnerDGProgramme_ID (0);
 			setZZPastWorkplaceAgreement (false);
 // N
@@ -63,9 +64,10 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
       super (ctx, ZZLearnerDGProgramme_ID, trxName, virtualColumns);
       /** if (ZZLearnerDGProgramme_ID == 0)
         {
+			setIsPrinted (false);
+// N
 			setZZEmployedBeforeAgreement (false);
 // N
-			setZZFundingType (null);
 			setZZLearnerDGProgramme_ID (0);
 			setZZPastWorkplaceAgreement (false);
 // N
@@ -84,9 +86,10 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
       super (ctx, ZZLearnerDGProgramme_UU, trxName);
       /** if (ZZLearnerDGProgramme_UU == null)
         {
+			setIsPrinted (false);
+// N
 			setZZEmployedBeforeAgreement (false);
 // N
-			setZZFundingType (null);
 			setZZLearnerDGProgramme_ID (0);
 			setZZPastWorkplaceAgreement (false);
 // N
@@ -105,9 +108,10 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
       super (ctx, ZZLearnerDGProgramme_UU, trxName, virtualColumns);
       /** if (ZZLearnerDGProgramme_UU == null)
         {
+			setIsPrinted (false);
+// N
 			setZZEmployedBeforeAgreement (false);
 // N
-			setZZFundingType (null);
 			setZZLearnerDGProgramme_ID (0);
 			setZZPastWorkplaceAgreement (false);
 // N
@@ -148,6 +152,29 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
       return sb.toString();
     }
 
+	/** Set Printed.
+		@param IsPrinted Indicates if this document / line is printed
+	*/
+	public void setIsPrinted (boolean IsPrinted)
+	{
+		set_Value (COLUMNNAME_IsPrinted, Boolean.valueOf(IsPrinted));
+	}
+
+	/** Get Printed.
+		@return Indicates if this document / line is printed
+	  */
+	public boolean isPrinted()
+	{
+		Object oo = get_Value(COLUMNNAME_IsPrinted);
+		if (oo != null)
+		{
+			 if (oo instanceof Boolean)
+				 return ((Boolean)oo).booleanValue();
+			return "Y".equals(oo);
+		}
+		return false;
+	}
+
 	/** Set Reference No.
 		@param ReferenceNo Your customer or vendor number at the Business Partner&#039;s site
 	*/
@@ -177,6 +204,37 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	public String getZZAgreementReferenceNumber()
 	{
 		return (String)get_Value(COLUMNNAME_ZZAgreementReferenceNumber);
+	}
+
+	/** Set ZZApprovalDate.
+		@param ZZApprovalDate ms_learnerlearnership.approvaldate (separate from dateapproved - source has two distinct approval-tracking column pairs, both kept rather than guessing which is authoritative)
+	*/
+	public void setZZApprovalDate (Timestamp ZZApprovalDate)
+	{
+		set_Value (COLUMNNAME_ZZApprovalDate, ZZApprovalDate);
+	}
+
+	/** Get ZZApprovalDate.
+		@return ms_learnerlearnership.approvaldate (separate from dateapproved - source has two distinct approval-tracking column pairs, both kept rather than guessing which is authoritative)
+	  */
+	public Timestamp getZZApprovalDate()
+	{
+		return (Timestamp)get_Value(COLUMNNAME_ZZApprovalDate);
+	}
+
+	/** Set Certificate Number.
+		@param ZZCertificateNumber Certificate Number
+	*/
+	public void setZZCertificateNumber (String ZZCertificateNumber)
+	{
+		set_Value (COLUMNNAME_ZZCertificateNumber, ZZCertificateNumber);
+	}
+
+	/** Get Certificate Number.
+		@return Certificate Number	  */
+	public String getZZCertificateNumber()
+	{
+		return (String)get_Value(COLUMNNAME_ZZCertificateNumber);
 	}
 
 	/** Set Commencement Date.
@@ -222,6 +280,21 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	public String getZZContractNumber()
 	{
 		return (String)get_Value(COLUMNNAME_ZZContractNumber);
+	}
+
+	/** Set Date Of Issue.
+		@param ZZDateOfIssue Date Of Issue
+	*/
+	public void setZZDateOfIssue (Timestamp ZZDateOfIssue)
+	{
+		set_Value (COLUMNNAME_ZZDateOfIssue, ZZDateOfIssue);
+	}
+
+	/** Get Date Of Issue.
+		@return Date Of Issue	  */
+	public Timestamp getZZDateOfIssue()
+	{
+		return (Timestamp)get_Value(COLUMNNAME_ZZDateOfIssue);
 	}
 
 	/** Set Employed Before Agreement.
@@ -626,6 +699,12 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 		return (Timestamp)get_Value(COLUMNNAME_ZZRegistrationDate);
 	}
 
+	public org.compiere.model.I_AD_User getZZSecondarySDProviderContact() throws RuntimeException
+	{
+		return (org.compiere.model.I_AD_User)MTable.get(getCtx(), org.compiere.model.I_AD_User.Table_ID)
+			.getPO(getZZSecondarySDProviderContact_ID(), get_TrxName());
+	}
+
 	/** Set Secondary SDP Contact.
 		@param ZZSecondarySDProviderContact_ID Secondary SDP Contact
 	*/
@@ -1026,6 +1105,163 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 		return (String)get_Value(COLUMNNAME_ZZ_AltContactPerson);
 	}
 
+	public org.compiere.model.I_AD_User getZZ_ApprovedBy() throws RuntimeException
+	{
+		return (org.compiere.model.I_AD_User)MTable.get(getCtx(), org.compiere.model.I_AD_User.Table_ID)
+			.getPO(getZZ_ApprovedBy_ID(), get_TrxName());
+	}
+
+	/** Set Approved By.
+		@param ZZ_ApprovedBy_ID Approved By
+	*/
+	public void setZZ_ApprovedBy_ID (int ZZ_ApprovedBy_ID)
+	{
+		if (ZZ_ApprovedBy_ID < 1)
+			set_Value (COLUMNNAME_ZZ_ApprovedBy_ID, null);
+		else
+			set_Value (COLUMNNAME_ZZ_ApprovedBy_ID, Integer.valueOf(ZZ_ApprovedBy_ID));
+	}
+
+	/** Get Approved By.
+		@return Approved By	  */
+	public int getZZ_ApprovedBy_ID()
+	{
+		Integer ii = (Integer)get_Value(COLUMNNAME_ZZ_ApprovedBy_ID);
+		if (ii == null)
+			 return 0;
+		return ii.intValue();
+	}
+
+	/** Approved By Manager Finance Consumables = AC */
+	public static final String ZZ_CERTIFICATESTATUS_ApprovedByManagerFinanceConsumables = "AC";
+	/** Recommended &#8211; Admin = AD */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedAdmin = "AD";
+	/** Approved = AP */
+	public static final String ZZ_CERTIFICATESTATUS_Approved = "AP";
+	/** Annexure Sent = AS */
+	public static final String ZZ_CERTIFICATESTATUS_AnnexureSent = "AS";
+	/** Prepared for CEO = CF */
+	public static final String ZZ_CERTIFICATESTATUS_PreparedForCEO = "CF";
+	/** Completed = CO */
+	public static final String ZZ_CERTIFICATESTATUS_Completed = "CO";
+	/** Created = CR */
+	public static final String ZZ_CERTIFICATESTATUS_Created = "CR";
+	/** Draft = DR */
+	public static final String ZZ_CERTIFICATESTATUS_Draft = "DR";
+	/** Error Importing = EE */
+	public static final String ZZ_CERTIFICATESTATUS_ErrorImporting = "EE";
+	/** Validation Error = ER */
+	public static final String ZZ_CERTIFICATESTATUS_ValidationError = "ER";
+	/** Evaluated = EV */
+	public static final String ZZ_CERTIFICATESTATUS_Evaluated = "EV";
+	/** Importing = IG */
+	public static final String ZZ_CERTIFICATESTATUS_Importing = "IG";
+	/** Imported = IM */
+	public static final String ZZ_CERTIFICATESTATUS_Imported = "IM";
+	/** In Progress = IP */
+	public static final String ZZ_CERTIFICATESTATUS_InProgress = "IP";
+	/** Not Recommended By Senior Mgr SDR = N1 */
+	public static final String ZZ_CERTIFICATESTATUS_NotRecommendedBySeniorMgrSDR = "N1";
+	/** Not Recommended By Senior Mgr Finance = N2 */
+	public static final String ZZ_CERTIFICATESTATUS_NotRecommendedBySeniorMgrFinance = "N2";
+	/** Not Recommended By COO = N3 */
+	public static final String ZZ_CERTIFICATESTATUS_NotRecommendedByCOO = "N3";
+	/** Not Recommended By CFO = N4 */
+	public static final String ZZ_CERTIFICATESTATUS_NotRecommendedByCFO = "N4";
+	/** Not Recommended By CEO = N5 */
+	public static final String ZZ_CERTIFICATESTATUS_NotRecommendedByCEO = "N5";
+	/** Not Approved by Snr Manager = NA */
+	public static final String ZZ_CERTIFICATESTATUS_NotApprovedBySnrManager = "NA";
+	/** Not Approved By Manager Finance Consumables = NC */
+	public static final String ZZ_CERTIFICATESTATUS_NotApprovedByManagerFinanceConsumables = "NC";
+	/** Not Approved By SDL Finance Mgr = ND */
+	public static final String ZZ_CERTIFICATESTATUS_NotApprovedBySDLFinanceMgr = "ND";
+	/** Not Approved By IT Manager = NI */
+	public static final String ZZ_CERTIFICATESTATUS_NotApprovedByITManager = "NI";
+	/** Not Approved by LM = NL */
+	public static final String ZZ_CERTIFICATESTATUS_NotApprovedByLM = "NL";
+	/** Not Approved = NP */
+	public static final String ZZ_CERTIFICATESTATUS_NotApproved = "NP";
+	/** Not Recommended = NR */
+	public static final String ZZ_CERTIFICATESTATUS_NotRecommended = "NR";
+	/** Not Approved by Snr Admin Finance = NS */
+	public static final String ZZ_CERTIFICATESTATUS_NotApprovedBySnrAdminFinance = "NS";
+	/** Not Verified = NV */
+	public static final String ZZ_CERTIFICATESTATUS_NotVerified = "NV";
+	/** Pending = PE */
+	public static final String ZZ_CERTIFICATESTATUS_Pending = "PE";
+	/** Query = QR */
+	public static final String ZZ_CERTIFICATESTATUS_Query = "QR";
+	/** Recommended By Senior Mgr Finance = R1 */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedBySeniorMgrFinance = "R1";
+	/** Recommended By COO = R2 */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedByCOO = "R2";
+	/** Recommended By CFO = R3 */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedByCFO = "R3";
+	/** Recommended By CEO = R4 */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedByCEO = "R4";
+	/** Recommended By Officer - QA Accreditation = R5 */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedByOfficer_QAAccreditation = "R5";
+	/** Recommended By Mgr - QA Accreditation = R6 */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedByMgr_QAAccreditation = "R6";
+	/** Recommended By Snr Mgr QA = R7 */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedBySnrMgrQA = "R7";
+	/** Recommended By CRO = R8 */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedByCRO = "R8";
+	/** Recommended for Approval = RA */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedForApproval = "RA";
+	/** Recommended = RC */
+	public static final String ZZ_CERTIFICATESTATUS_Recommended = "RC";
+	/** Recommended By Senior Mgr SDR = RD */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedBySeniorMgrSDR = "RD";
+	/** Recommended for Evaluation = RE */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedForEvaluation = "RE";
+	/** Registered = RG */
+	public static final String ZZ_CERTIFICATESTATUS_Registered = "RG";
+	/** Recommended - Mgr = RR */
+	public static final String ZZ_CERTIFICATESTATUS_Recommended_Mgr = "RR";
+	/** Recommended for Registration - Mgr - LP Strat = RS */
+	public static final String ZZ_CERTIFICATESTATUS_RecommendedForRegistration_Mgr_LPStrat = "RS";
+	/** Submitted to Manager Finance Consumables = SC */
+	public static final String ZZ_CERTIFICATESTATUS_SubmittedToManagerFinanceConsumables = "SC";
+	/** Submitted To SDL Finance Mgr = SD */
+	public static final String ZZ_CERTIFICATESTATUS_SubmittedToSDLFinanceMgr = "SD";
+	/** Submitted To IT Manager = SI */
+	public static final String ZZ_CERTIFICATESTATUS_SubmittedToITManager = "SI";
+	/** Submitted To IT Admin = ST */
+	public static final String ZZ_CERTIFICATESTATUS_SubmittedToITAdmin = "ST";
+	/** Submitted = SU */
+	public static final String ZZ_CERTIFICATESTATUS_Submitted = "SU";
+	/** Transfer Out = TO */
+	public static final String ZZ_CERTIFICATESTATUS_TransferOut = "TO";
+	/** Terminated = TR */
+	public static final String ZZ_CERTIFICATESTATUS_Terminated = "TR";
+	/** Updated by SDR Admin = UA */
+	public static final String ZZ_CERTIFICATESTATUS_UpdatedBySDRAdmin = "UA";
+	/** Uploaded = UP */
+	public static final String ZZ_CERTIFICATESTATUS_Uploaded = "UP";
+	/** Delinked = UnSdfOrg */
+	public static final String ZZ_CERTIFICATESTATUS_Delinked = "UnSdfOrg";
+	/** Validating = VA */
+	public static final String ZZ_CERTIFICATESTATUS_Validating = "VA";
+	/** Verified = VE */
+	public static final String ZZ_CERTIFICATESTATUS_Verified = "VE";
+	/** Set Certificate Status.
+		@param ZZ_CertificateStatus Certificate Status
+	*/
+	public void setZZ_CertificateStatus (String ZZ_CertificateStatus)
+	{
+
+		set_Value (COLUMNNAME_ZZ_CertificateStatus, ZZ_CertificateStatus);
+	}
+
+	/** Get Certificate Status.
+		@return Certificate Status	  */
+	public String getZZ_CertificateStatus()
+	{
+		return (String)get_Value(COLUMNNAME_ZZ_CertificateStatus);
+	}
+
 	/** Set DG Type.
 		@param ZZ_DGProgram_ID DG Type
 	*/
@@ -1093,6 +1329,8 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	public static final String ZZ_DOCACTION_ReferBack = "RB";
 	/** Recommend = RE */
 	public static final String ZZ_DOCACTION_Recommend = "RE";
+	/** Register = RG */
+	public static final String ZZ_DOCACTION_Register = "RG";
 	/** Re-Submit = RS */
 	public static final String ZZ_DOCACTION_Re_Submit = "RS";
 	/** Submit = S1 */
@@ -1139,10 +1377,12 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 
 	/** Approved By Manager Finance Consumables = AC */
 	public static final String ZZ_DOCSTATUS_ApprovedByManagerFinanceConsumables = "AC";
-	/** Recommended &#8211; Mgr = AD */
-	public static final String ZZ_DOCSTATUS_RecommendedMgr = "AD";
+	/** Recommended &#8211; Admin = AD */
+	public static final String ZZ_DOCSTATUS_RecommendedAdmin = "AD";
 	/** Approved = AP */
 	public static final String ZZ_DOCSTATUS_Approved = "AP";
+	/** Annexure Sent = AS */
+	public static final String ZZ_DOCSTATUS_AnnexureSent = "AS";
 	/** Prepared for CEO = CF */
 	public static final String ZZ_DOCSTATUS_PreparedForCEO = "CF";
 	/** Completed = CO */
@@ -1221,12 +1461,10 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	public static final String ZZ_DOCSTATUS_RecommendedForEvaluation = "RE";
 	/** Registered = RG */
 	public static final String ZZ_DOCSTATUS_Registered = "RG";
-	/** Recommended for Registration - Mgr - LP Ops = RR */
-	public static final String ZZ_DOCSTATUS_RecommendedForRegistration_Mgr_LPOps = "RR";
+	/** Recommended - Mgr = RR */
+	public static final String ZZ_DOCSTATUS_Recommended_Mgr = "RR";
 	/** Recommended for Registration - Mgr - LP Strat = RS */
 	public static final String ZZ_DOCSTATUS_RecommendedForRegistration_Mgr_LPStrat = "RS";
-	/** Submitted to Snr Admin Finance = SA */
-	public static final String ZZ_DOCSTATUS_SubmittedToSnrAdminFinance = "SA";
 	/** Submitted to Manager Finance Consumables = SC */
 	public static final String ZZ_DOCSTATUS_SubmittedToManagerFinanceConsumables = "SC";
 	/** Submitted To SDL Finance Mgr = SD */
@@ -1239,6 +1477,8 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	public static final String ZZ_DOCSTATUS_Submitted = "SU";
 	/** Transfer Out = TO */
 	public static final String ZZ_DOCSTATUS_TransferOut = "TO";
+	/** Terminated = TR */
+	public static final String ZZ_DOCSTATUS_Terminated = "TR";
 	/** Updated by SDR Admin = UA */
 	public static final String ZZ_DOCSTATUS_UpdatedBySDRAdmin = "UA";
 	/** Uploaded = UP */
