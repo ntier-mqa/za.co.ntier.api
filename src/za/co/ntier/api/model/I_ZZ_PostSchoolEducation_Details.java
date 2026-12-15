@@ -173,6 +173,17 @@ public interface I_ZZ_PostSchoolEducation_Details
 	/** Get Date Achieved	  */
 	public Timestamp getZZ_DateAchieved();
 
+    /** Column name ZZ_Institution_Qualifications_ID */
+    public static final String COLUMNNAME_ZZ_Institution_Qualifications_ID = "ZZ_Institution_Qualifications_ID";
+
+	/** Set Qualification with Institution	  */
+	public void setZZ_Institution_Qualifications_ID (int ZZ_Institution_Qualifications_ID);
+
+	/** Get Qualification with Institution	  */
+	public int getZZ_Institution_Qualifications_ID();
+
+	public I_ZZ_Institution_Qualifications getZZ_Institution_Qualifications() throws RuntimeException;
+
     /** Column name ZZ_PostSchoolEducation_Details_ID */
     public static final String COLUMNNAME_ZZ_PostSchoolEducation_Details_ID = "ZZ_PostSchoolEducation_Details_ID";
 

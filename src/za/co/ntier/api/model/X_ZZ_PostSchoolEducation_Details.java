@@ -32,7 +32,7 @@ public class X_ZZ_PostSchoolEducation_Details extends PO implements I_ZZ_PostSch
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20261008L;
+	private static final long serialVersionUID = 20261214L;
 
     /** Standard Constructor */
     public X_ZZ_PostSchoolEducation_Details (Properties ctx, int ZZ_PostSchoolEducation_Details_ID, String trxName)
@@ -210,6 +210,33 @@ public class X_ZZ_PostSchoolEducation_Details extends PO implements I_ZZ_PostSch
 	public Timestamp getZZ_DateAchieved()
 	{
 		return (Timestamp)get_Value(COLUMNNAME_ZZ_DateAchieved);
+	}
+
+	public I_ZZ_Institution_Qualifications getZZ_Institution_Qualifications() throws RuntimeException
+	{
+		return (I_ZZ_Institution_Qualifications)MTable.get(getCtx(), I_ZZ_Institution_Qualifications.Table_ID)
+			.getPO(getZZ_Institution_Qualifications_ID(), get_TrxName());
+	}
+
+	/** Set Qualification with Institution.
+		@param ZZ_Institution_Qualifications_ID Qualification with Institution
+	*/
+	public void setZZ_Institution_Qualifications_ID (int ZZ_Institution_Qualifications_ID)
+	{
+		if (ZZ_Institution_Qualifications_ID < 1)
+			set_Value (COLUMNNAME_ZZ_Institution_Qualifications_ID, null);
+		else
+			set_Value (COLUMNNAME_ZZ_Institution_Qualifications_ID, Integer.valueOf(ZZ_Institution_Qualifications_ID));
+	}
+
+	/** Get Qualification with Institution.
+		@return Qualification with Institution	  */
+	public int getZZ_Institution_Qualifications_ID()
+	{
+		Integer ii = (Integer)get_Value(COLUMNNAME_ZZ_Institution_Qualifications_ID);
+		if (ii == null)
+			 return 0;
+		return ii.intValue();
 	}
 
 	/** Set Post School Educational Details.
