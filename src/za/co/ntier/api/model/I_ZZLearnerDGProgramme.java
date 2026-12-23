@@ -32,7 +32,7 @@ public interface I_ZZLearnerDGProgramme
     /** TableName=ZZLearnerDGProgramme */
     public static final String Table_Name = "ZZLearnerDGProgramme";
 
-    /** AD_Table_ID=1000394 */
+    /** AD_Table_ID=1000655 */
     public static final int Table_ID = MTable.getTable_ID(Table_Name);
 
     KeyNamePair Model = new KeyNamePair(Table_ID, Table_Name);
@@ -237,6 +237,21 @@ s site
 	/** Get Funding Type	  */
 	public String getZZFundingType();
 
+    /** Column name ZZIssueUser_ID */
+    public static final String COLUMNNAME_ZZIssueUser_ID = "ZZIssueUser_ID";
+
+	/** Set Issue User.
+	  * User who issued the document
+	  */
+	public void setZZIssueUser_ID (int ZZIssueUser_ID);
+
+	/** Get Issue User.
+	  * User who issued the document
+	  */
+	public int getZZIssueUser_ID();
+
+	public org.compiere.model.I_AD_User getZZIssueUser() throws RuntimeException;
+
     /** Column name ZZLeadSDProviderContact_ID */
     public static final String COLUMNNAME_ZZLeadSDProviderContact_ID = "ZZLeadSDProviderContact_ID";
 
@@ -404,8 +419,6 @@ s site
 
 	/** Get Secondary SDP Contact	  */
 	public int getZZSecondarySDProviderContact_ID();
-
-	public org.compiere.model.I_AD_User getZZSecondarySDProviderContact() throws RuntimeException;
 
     /** Column name ZZSecondarySDProviderLevy */
     public static final String COLUMNNAME_ZZSecondarySDProviderLevy = "ZZSecondarySDProviderLevy";
@@ -888,6 +901,24 @@ s contract of employment specific to the period of the agreement?
 
 	/** Get Service Provider	  */
 	public String getZZ_ServiceProvider();
+
+    /** Column name ZZ_Skill_Intervation_Code */
+    public static final String COLUMNNAME_ZZ_Skill_Intervation_Code = "ZZ_Skill_Intervation_Code";
+
+	/** Set Skill Program Code	  */
+	public void setZZ_Skill_Intervation_Code (String ZZ_Skill_Intervation_Code);
+
+	/** Get Skill Program Code	  */
+	public String getZZ_Skill_Intervation_Code();
+
+    /** Column name ZZ_Skill_Program_Title */
+    public static final String COLUMNNAME_ZZ_Skill_Program_Title = "ZZ_Skill_Program_Title";
+
+	/** Set Skill Program Title	  */
+	public void setZZ_Skill_Program_Title (String ZZ_Skill_Program_Title);
+
+	/** Get Skill Program Title	  */
+	public String getZZ_Skill_Program_Title();
 
     /** Column name zzlearnerprogram_id */
     public static final String COLUMNNAME_zzlearnerprogram_id = "zzlearnerprogram_id";

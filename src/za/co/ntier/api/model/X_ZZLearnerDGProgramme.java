@@ -34,7 +34,7 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20261215L;
+	private static final long serialVersionUID = 20261222L;
 
     /** Standard Constructor */
     public X_ZZLearnerDGProgramme (Properties ctx, int ZZLearnerDGProgramme_ID, String trxName)
@@ -46,6 +46,7 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 // N
 			setZZEmployedBeforeAgreement (false);
 // N
+			setZZFundingType (null);
 			setZZLearnerDGProgramme_ID (0);
 			setZZPastWorkplaceAgreement (false);
 // N
@@ -68,6 +69,7 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 // N
 			setZZEmployedBeforeAgreement (false);
 // N
+			setZZFundingType (null);
 			setZZLearnerDGProgramme_ID (0);
 			setZZPastWorkplaceAgreement (false);
 // N
@@ -90,6 +92,7 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 // N
 			setZZEmployedBeforeAgreement (false);
 // N
+			setZZFundingType (null);
 			setZZLearnerDGProgramme_ID (0);
 			setZZPastWorkplaceAgreement (false);
 // N
@@ -112,6 +115,7 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 // N
 			setZZEmployedBeforeAgreement (false);
 // N
+			setZZFundingType (null);
 			setZZLearnerDGProgramme_ID (0);
 			setZZPastWorkplaceAgreement (false);
 // N
@@ -365,6 +369,34 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	public String getZZFundingType()
 	{
 		return (String)get_Value(COLUMNNAME_ZZFundingType);
+	}
+
+	public org.compiere.model.I_AD_User getZZIssueUser() throws RuntimeException
+	{
+		return (org.compiere.model.I_AD_User)MTable.get(getCtx(), org.compiere.model.I_AD_User.Table_ID)
+			.getPO(getZZIssueUser_ID(), get_TrxName());
+	}
+
+	/** Set Issue User.
+		@param ZZIssueUser_ID User who issued the document
+	*/
+	public void setZZIssueUser_ID (int ZZIssueUser_ID)
+	{
+		if (ZZIssueUser_ID < 1)
+			set_Value (COLUMNNAME_ZZIssueUser_ID, null);
+		else
+			set_Value (COLUMNNAME_ZZIssueUser_ID, Integer.valueOf(ZZIssueUser_ID));
+	}
+
+	/** Get Issue User.
+		@return User who issued the document
+	  */
+	public int getZZIssueUser_ID()
+	{
+		Integer ii = (Integer)get_Value(COLUMNNAME_ZZIssueUser_ID);
+		if (ii == null)
+			 return 0;
+		return ii.intValue();
 	}
 
 	public org.compiere.model.I_AD_User getZZLeadSDProviderContact() throws RuntimeException
@@ -697,12 +729,6 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	public Timestamp getZZRegistrationDate()
 	{
 		return (Timestamp)get_Value(COLUMNNAME_ZZRegistrationDate);
-	}
-
-	public org.compiere.model.I_AD_User getZZSecondarySDProviderContact() throws RuntimeException
-	{
-		return (org.compiere.model.I_AD_User)MTable.get(getCtx(), org.compiere.model.I_AD_User.Table_ID)
-			.getPO(getZZSecondarySDProviderContact_ID(), get_TrxName());
 	}
 
 	/** Set Secondary SDP Contact.
@@ -1222,6 +1248,8 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	public static final String ZZ_CERTIFICATESTATUS_Recommended_Mgr = "RR";
 	/** Recommended for Registration - Mgr - LP Strat = RS */
 	public static final String ZZ_CERTIFICATESTATUS_RecommendedForRegistration_Mgr_LPStrat = "RS";
+	/** Submitted to Snr Admin Finance = SA */
+	public static final String ZZ_CERTIFICATESTATUS_SubmittedToSnrAdminFinance = "SA";
 	/** Submitted to Manager Finance Consumables = SC */
 	public static final String ZZ_CERTIFICATESTATUS_SubmittedToManagerFinanceConsumables = "SC";
 	/** Submitted To SDL Finance Mgr = SD */
@@ -1465,6 +1493,8 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	public static final String ZZ_DOCSTATUS_Recommended_Mgr = "RR";
 	/** Recommended for Registration - Mgr - LP Strat = RS */
 	public static final String ZZ_DOCSTATUS_RecommendedForRegistration_Mgr_LPStrat = "RS";
+	/** Submitted to Snr Admin Finance = SA */
+	public static final String ZZ_DOCSTATUS_SubmittedToSnrAdminFinance = "SA";
 	/** Submitted to Manager Finance Consumables = SC */
 	public static final String ZZ_DOCSTATUS_SubmittedToManagerFinanceConsumables = "SC";
 	/** Submitted To SDL Finance Mgr = SD */
@@ -1971,6 +2001,36 @@ public class X_ZZLearnerDGProgramme extends PO implements I_ZZLearnerDGProgramme
 	public String getZZ_ServiceProvider()
 	{
 		return (String)get_Value(COLUMNNAME_ZZ_ServiceProvider);
+	}
+
+	/** Set Skill Program Code.
+		@param ZZ_Skill_Intervation_Code Skill Program Code
+	*/
+	public void setZZ_Skill_Intervation_Code (String ZZ_Skill_Intervation_Code)
+	{
+		set_Value (COLUMNNAME_ZZ_Skill_Intervation_Code, ZZ_Skill_Intervation_Code);
+	}
+
+	/** Get Skill Program Code.
+		@return Skill Program Code	  */
+	public String getZZ_Skill_Intervation_Code()
+	{
+		return (String)get_Value(COLUMNNAME_ZZ_Skill_Intervation_Code);
+	}
+
+	/** Set Skill Program Title.
+		@param ZZ_Skill_Program_Title Skill Program Title
+	*/
+	public void setZZ_Skill_Program_Title (String ZZ_Skill_Program_Title)
+	{
+		set_Value (COLUMNNAME_ZZ_Skill_Program_Title, ZZ_Skill_Program_Title);
+	}
+
+	/** Get Skill Program Title.
+		@return Skill Program Title	  */
+	public String getZZ_Skill_Program_Title()
+	{
+		return (String)get_Value(COLUMNNAME_ZZ_Skill_Program_Title);
 	}
 
 	/** Set zzlearnerprogram_id.
