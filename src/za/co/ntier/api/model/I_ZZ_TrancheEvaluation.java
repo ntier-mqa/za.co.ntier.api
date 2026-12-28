@@ -106,6 +106,15 @@ public interface I_ZZ_TrancheEvaluation
 	  */
 	public String getDescription();
 
+    /** Column name Docs_Uploaded */
+    public static final String COLUMNNAME_Docs_Uploaded = "Docs_Uploaded";
+
+	/** Set Docs Uploaded	  */
+	public void setDocs_Uploaded (boolean Docs_Uploaded);
+
+	/** Get Docs Uploaded	  */
+	public boolean isDocs_Uploaded();
+
     /** Column name DueDate */
     public static final String COLUMNNAME_DueDate = "DueDate";
 

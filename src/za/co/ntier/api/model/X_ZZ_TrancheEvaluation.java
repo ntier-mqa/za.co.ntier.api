@@ -34,7 +34,7 @@ public class X_ZZ_TrancheEvaluation extends PO implements I_ZZ_TrancheEvaluation
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20261224L;
+	private static final long serialVersionUID = 20261228L;
 
     /** Standard Constructor */
     public X_ZZ_TrancheEvaluation (Properties ctx, int ZZ_TrancheEvaluation_ID, String trxName)
@@ -43,10 +43,10 @@ public class X_ZZ_TrancheEvaluation extends PO implements I_ZZ_TrancheEvaluation
       /** if (ZZ_TrancheEvaluation_ID == 0)
         {
 			setAmount (Env.ZERO);
+			setDocs_Uploaded (false);
+// N
 			setIsVerified (false);
 // N
-			setName (null);
-			setZZLearnerDGProgramme_ID (0);
 			setZZ_Tranche (0);
 			setZZ_TrancheEvalType (null);
 // DO
@@ -61,10 +61,10 @@ public class X_ZZ_TrancheEvaluation extends PO implements I_ZZ_TrancheEvaluation
       /** if (ZZ_TrancheEvaluation_ID == 0)
         {
 			setAmount (Env.ZERO);
+			setDocs_Uploaded (false);
+// N
 			setIsVerified (false);
 // N
-			setName (null);
-			setZZLearnerDGProgramme_ID (0);
 			setZZ_Tranche (0);
 			setZZ_TrancheEvalType (null);
 // DO
@@ -79,10 +79,10 @@ public class X_ZZ_TrancheEvaluation extends PO implements I_ZZ_TrancheEvaluation
       /** if (ZZ_TrancheEvaluation_UU == null)
         {
 			setAmount (Env.ZERO);
+			setDocs_Uploaded (false);
+// N
 			setIsVerified (false);
 // N
-			setName (null);
-			setZZLearnerDGProgramme_ID (0);
 			setZZ_Tranche (0);
 			setZZ_TrancheEvalType (null);
 // DO
@@ -97,10 +97,10 @@ public class X_ZZ_TrancheEvaluation extends PO implements I_ZZ_TrancheEvaluation
       /** if (ZZ_TrancheEvaluation_UU == null)
         {
 			setAmount (Env.ZERO);
+			setDocs_Uploaded (false);
+// N
 			setIsVerified (false);
 // N
-			setName (null);
-			setZZLearnerDGProgramme_ID (0);
 			setZZ_Tranche (0);
 			setZZ_TrancheEvalType (null);
 // DO
@@ -141,7 +141,7 @@ public class X_ZZ_TrancheEvaluation extends PO implements I_ZZ_TrancheEvaluation
 	*/
 	public void setAmount (BigDecimal Amount)
 	{
-		set_ValueNoCheck (COLUMNNAME_Amount, Amount);
+		set_Value (COLUMNNAME_Amount, Amount);
 	}
 
 	/** Get Amount.
@@ -169,6 +169,28 @@ public class X_ZZ_TrancheEvaluation extends PO implements I_ZZ_TrancheEvaluation
 	public String getDescription()
 	{
 		return (String)get_Value(COLUMNNAME_Description);
+	}
+
+	/** Set Docs Uploaded.
+		@param Docs_Uploaded Docs Uploaded
+	*/
+	public void setDocs_Uploaded (boolean Docs_Uploaded)
+	{
+		set_Value (COLUMNNAME_Docs_Uploaded, Boolean.valueOf(Docs_Uploaded));
+	}
+
+	/** Get Docs Uploaded.
+		@return Docs Uploaded	  */
+	public boolean isDocs_Uploaded()
+	{
+		Object oo = get_Value(COLUMNNAME_Docs_Uploaded);
+		if (oo != null)
+		{
+			 if (oo instanceof Boolean)
+				 return ((Boolean)oo).booleanValue();
+			return "Y".equals(oo);
+		}
+		return false;
 	}
 
 	/** Set Due Date.
