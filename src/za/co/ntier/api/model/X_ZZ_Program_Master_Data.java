@@ -17,12 +17,10 @@
 /** Generated Model - DO NOT CHANGE */
 package za.co.ntier.api.model;
 
-import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.util.Properties;
 import org.compiere.model.*;
-import org.compiere.util.Env;
 
 /** Generated Model for ZZ_Program_Master_Data
  *  @author iDempiere (generated)
@@ -34,7 +32,7 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 	/**
 	 *
 	 */
-	private static final long serialVersionUID = 20261211L;
+	private static final long serialVersionUID = 20270101L;
 
     /** Standard Constructor */
     public X_ZZ_Program_Master_Data (Properties ctx, int ZZ_Program_Master_Data_ID, String trxName)
@@ -52,6 +50,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 // N
 			setZZ_IsIncludeFundYear (false);
 // N
+			setZZ_IsIncludeIntakePlan (true);
+// Y
 			setZZ_IsIncludeQual (false);
 // N
 			setZZ_IsInstitution (false);
@@ -86,6 +86,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 // N
 			setZZ_IsIncludeFundYear (false);
 // N
+			setZZ_IsIncludeIntakePlan (true);
+// Y
 			setZZ_IsIncludeQual (false);
 // N
 			setZZ_IsInstitution (false);
@@ -120,6 +122,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 // N
 			setZZ_IsIncludeFundYear (false);
 // N
+			setZZ_IsIncludeIntakePlan (true);
+// Y
 			setZZ_IsIncludeQual (false);
 // N
 			setZZ_IsInstitution (false);
@@ -154,6 +158,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 // N
 			setZZ_IsIncludeFundYear (false);
 // N
+			setZZ_IsIncludeIntakePlan (true);
+// Y
 			setZZ_IsIncludeQual (false);
 // N
 			setZZ_IsInstitution (false);
@@ -562,6 +568,8 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 	public static final String ZZ_DOCSTATUS_RecommendedAdmin = "AD";
 	/** Approved = AP */
 	public static final String ZZ_DOCSTATUS_Approved = "AP";
+	/** Annexure Sent = AS */
+	public static final String ZZ_DOCSTATUS_AnnexureSent = "AS";
 	/** Prepared for CEO = CF */
 	public static final String ZZ_DOCSTATUS_PreparedForCEO = "CF";
 	/** Completed = CO */
@@ -689,20 +697,20 @@ public class X_ZZ_Program_Master_Data extends PO implements I_ZZ_Program_Master_
 	/** Set Fixed Duration (Mths).
 		@param ZZ_FixedDuration Set the duration in months.
 	*/
-	public void setZZ_FixedDuration (BigDecimal ZZ_FixedDuration)
+	public void setZZ_FixedDuration (int ZZ_FixedDuration)
 	{
-		set_Value (COLUMNNAME_ZZ_FixedDuration, ZZ_FixedDuration);
+		set_Value (COLUMNNAME_ZZ_FixedDuration, Integer.valueOf(ZZ_FixedDuration));
 	}
 
 	/** Get Fixed Duration (Mths).
 		@return Set the duration in months.
 	  */
-	public BigDecimal getZZ_FixedDuration()
+	public int getZZ_FixedDuration()
 	{
-		BigDecimal bd = (BigDecimal)get_Value(COLUMNNAME_ZZ_FixedDuration);
-		if (bd == null)
-			 return Env.ZERO;
-		return bd;
+		Integer ii = (Integer)get_Value(COLUMNNAME_ZZ_FixedDuration);
+		if (ii == null)
+			 return 0;
+		return ii.intValue();
 	}
 
 	/** Set Has Agent.

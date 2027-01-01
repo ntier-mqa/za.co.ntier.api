@@ -304,12 +304,21 @@ public interface I_ZZ_Program_Master_Data
 	/** Set Fixed Duration (Mths).
 	  * Set the duration in months.
 	  */
-	public void setZZ_FixedDuration (BigDecimal ZZ_FixedDuration);
+	public void setZZ_FixedDuration (int ZZ_FixedDuration);
 
 	/** Get Fixed Duration (Mths).
 	  * Set the duration in months.
 	  */
-	public BigDecimal getZZ_FixedDuration();
+	public int getZZ_FixedDuration();
+
+    /** Column name ZZ_HasAgent */
+    public static final String COLUMNNAME_ZZ_HasAgent = "ZZ_HasAgent";
+
+	/** Set Has Agent	  */
+	public void setZZ_HasAgent (boolean ZZ_HasAgent);
+
+	/** Get Has Agent	  */
+	public boolean isZZ_HasAgent();
 
     /** Column name ZZ_HasContractCopy */
     public static final String COLUMNNAME_ZZ_HasContractCopy = "ZZ_HasContractCopy";
@@ -338,14 +347,6 @@ s contract of employment specific to the period of the agreement?
 s contract of employment specific to the period of the agreement?
 	  */
 	public boolean isZZ_IsContractSpecificToPeriod();
-    /** Column name ZZ_HasAgent */
-    public static final String COLUMNNAME_ZZ_HasAgent = "ZZ_HasAgent";
-
-	/** Set Has Agent	  */
-	public void setZZ_HasAgent (boolean ZZ_HasAgent);
-
-	/** Get Has Agent	  */
-	public boolean isZZ_HasAgent();
 
     /** Column name ZZ_IsIncludeFundYear */
     public static final String COLUMNNAME_ZZ_IsIncludeFundYear = "ZZ_IsIncludeFundYear";
